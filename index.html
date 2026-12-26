@@ -77,24 +77,24 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 <!-- ===================== 한국어 ===================== -->
 <article class="card" id="doc-ko" lang="ko">
   <h1>ShiftTile 개인정보처리방침</h1>
-  <p class="meta">시행일: 2026년 12월 22일 · 개발자: 툭탁 스튜디오 (TUKTAK STUDIO) · 앱 패키지: <code>com.tuktakstudio.shifttile</code></p>
+  <p class="meta">시행일: 2026년 12월 26일 · 개발자: 툭탁 스튜디오 (TUKTAK STUDIO) · 앱 식별자: <code>com.tuktakstudio.shifttile</code></p>
 
   <div class="summary">
     <strong>요약</strong>
     <ul>
       <li>ShiftTile은 회원가입·로그인이 필요 없고, 개발자는 이용자의 개인정보를 수집하지 않습니다.</li>
       <li>근무표, 근무 유형, 급여 설정, 시급, 수당 및 계산 결과는 이용자의 기기 안에만 저장됩니다.</li>
-      <li>광고 SDK와 제3자 광고·분석 추적 도구를 사용하지 않으며, 인앱 결제 확인·복원 시에만 Google Play와 통신합니다.</li>
+      <li>광고 SDK와 제3자 광고·분석 추적 도구를 사용하지 않으며, 인앱 결제 확인·복원 시에만 App Store 또는 Google Play와 통신합니다.</li>
     </ul>
   </div>
 
   <h2>1. 적용 범위</h2>
-  <p>본 방침은 툭탁 스튜디오(TUKTAK STUDIO, 이하 “개발자”)가 Google Play를 통해 제공하는 Android 앱 ShiftTile(이하 “앱”)에 적용됩니다.</p>
+  <p>본 방침은 툭탁 스튜디오(TUKTAK STUDIO, 이하 “개발자”)가 App Store와 Google Play를 통해 제공하는 iOS·Android 앱 ShiftTile(이하 “앱”)에 적용됩니다.</p>
 
   <h2>2. 기기 내(로컬) 저장</h2>
   <ul>
     <li>이용자가 입력한 근무 일정, 근무 유형(교대 프리셋 포함), 급여 프로필, 시급·월급, 각종 수당 배율 및 급여 계산 결과는 이용자의 기기 내부 저장소에만 저장됩니다.</li>
-    <li>개발자는 이용자 데이터를 저장하거나 처리하는 자체 서버를 운영하지 않으며, 인앱 결제 확인·복원 시에만 Google Play와 통신합니다.</li>
+    <li>개발자는 이용자 데이터를 저장하거나 처리하는 자체 서버를 운영하지 않으며, 인앱 결제 확인·복원 시에만 App Store 또는 Google Play와 통신합니다.</li>
     <li>앱은 계정 생성이나 로그인을 요구하지 않으며, 이름·이메일·전화번호 등 개인정보를 수집하지 않습니다.</li>
     <li>앱을 삭제하면 기기에 저장된 앱 데이터도 함께 삭제됩니다. 필요한 데이터는 삭제 전에 JSON 백업으로 보관해 주세요.</li>
   </ul>
@@ -110,12 +110,12 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
     </thead>
     <tbody>
       <tr>
-        <td>캘린더<br><code>READ_CALENDAR</code>, <code>WRITE_CALENDAR</code></td>
-        <td>이용자가 근무표를 기기의 Google·삼성 캘린더 등 기본 캘린더에 추가·동기화할 때만 접근합니다. 캘린더 데이터는 기기 안에서만 처리되며 개발자에게 전송되지 않습니다.</td>
+        <td>캘린더<br>iOS 캘린더 전체 접근<br>Android <code>READ_CALENDAR</code>, <code>WRITE_CALENDAR</code></td>
+        <td>이용자가 근무표를 기기의 기본 캘린더(iOS 캘린더, Google·삼성 캘린더 등)에 추가·동기화할 때만 접근합니다. 캘린더 데이터는 기기 안에서만 처리되며 개발자에게 전송되지 않습니다.</td>
       </tr>
       <tr>
-        <td>알림 및 정확한 알람<br><code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code></td>
-        <td>이용자가 설정한 근무별 알람을 정해진 시각에 울리기 위해서만 사용합니다.</td>
+        <td>알림<br>iOS 알림 및 Time Sensitive<br>Android <code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code></td>
+        <td>이용자가 설정한 근무별 알람을 정해진 시각에 울리기 위해서만 사용합니다. iOS에서는 집중 모드 중에도 근무 시작 알림이 표시될 수 있도록 Time Sensitive 알림을 요청합니다.</td>
       </tr>
       <tr>
         <td>배터리 최적화 예외<br><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td>
@@ -127,21 +127,21 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
       </tr>
     </tbody>
   </table>
-  <p class="note">위 선택적 권한과 별도로, Google Play 결제 확인·복원에 필요한 기본 네트워크·결제 권한은 스토어 결제 라이브러리를 통해 사용될 수 있습니다.</p>
+  <p class="note">위 선택적 권한과 별도로, App Store 또는 Google Play 결제 확인·복원에 필요한 기본 네트워크·결제 기능은 스토어 결제 라이브러리를 통해 사용될 수 있습니다. Android의 배터리 최적화 예외와 재부팅 후 실행은 Android에서만 해당합니다.</p>
 
   <h2>5. 내보내기·공유·백업</h2>
   <ul>
     <li>급여명세서 PDF, Excel(<code>.xlsx</code>), 캘린더 파일(<code>.ics</code>), JSON 백업 파일 생성과 근무표 이미지 공유는 이용자가 직접 실행할 때만 이루어집니다.</li>
-    <li>생성된 파일은 Android 공유 화면 또는 파일 저장 기능을 통해 이용자가 선택한 위치나 앱으로만 전달되며, 이후 보관·전송 여부는 이용자가 관리합니다.</li>
+    <li>생성된 파일은 iOS 공유 시트, Android 공유 화면 또는 파일 저장 기능을 통해 이용자가 선택한 위치나 앱으로만 전달되며, 이후 보관·전송 여부는 이용자가 관리합니다.</li>
     <li>JSON 백업을 가져올 때도 파일은 기기 안에서만 읽힙니다.</li>
   </ul>
 
-  <h2>6. 인앱 결제 (Google Play 결제)</h2>
+  <h2>6. 인앱 결제 (App Store 및 Google Play)</h2>
   <ul>
-    <li>ShiftTile Pro 월간 구독 및 평생 이용권(일회성 결제) 등 앱 내 유료 상품 결제는 Google Play 결제 시스템을 통해서만 처리됩니다.</li>
+    <li>ShiftTile Pro 월간 구독 및 평생 이용권(일회성 결제) 등 앱 내 유료 상품 결제는 iOS에서는 App Store, Android에서는 Google Play 결제 시스템을 통해 처리됩니다.</li>
     <li>개발자는 결제 카드 정보나 결제 계정 정보를 열람하거나 저장하지 않습니다.</li>
-    <li>앱은 구매 여부 확인과 구매 복원을 위해 Google Play와 통신하며, Google Play가 앱 유통·결제 과정에서 처리하는 정보에는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>이 적용됩니다.</li>
-    <li>월간 구독은 Google Play에서 언제든 해지할 수 있습니다.</li>
+    <li>앱은 구매 여부 확인과 구매 복원을 위해 해당 스토어와 통신합니다. App Store가 처리하는 정보에는 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple 개인정보 처리방침</a>이, Google Play가 처리하는 정보에는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>이 적용됩니다.</li>
+    <li>월간 구독은 App Store 또는 Google Play 계정 설정에서 언제든 해지할 수 있습니다.</li>
   </ul>
 
   <h2>7. 아동의 개인정보</h2>
@@ -165,24 +165,24 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 <!-- ===================== English ===================== -->
 <article class="card" id="doc-en" lang="en" hidden>
   <h1>ShiftTile Privacy Policy</h1>
-  <p class="meta">Effective date: December 22, 2026 · Developer: TUKTAK STUDIO (툭탁 스튜디오) · Package: <code>com.tuktakstudio.shifttile</code></p>
+  <p class="meta">Effective date: December 26, 2026 · Developer: TUKTAK STUDIO (툭탁 스튜디오) · App ID: <code>com.tuktakstudio.shifttile</code></p>
 
   <div class="summary">
     <strong>Summary</strong>
     <ul>
       <li>ShiftTile requires no sign-up or login, and the developer collects no personal information.</li>
       <li>Your shift schedules, shift types, payroll profiles, hourly rates, allowances, and calculations are stored only on your device.</li>
-      <li>The app contains no advertising SDKs or third-party analytics tracking and communicates with Google Play only to verify or restore purchases.</li>
+      <li>The app contains no advertising SDKs or third-party analytics tracking and communicates with the App Store or Google Play only to verify or restore purchases.</li>
     </ul>
   </div>
 
   <h2>1. Scope</h2>
-  <p>This policy applies to the Android app ShiftTile (the “App”) provided by TUKTAK STUDIO (the “Developer”) through Google Play.</p>
+  <p>This policy applies to the iOS and Android app ShiftTile (the “App”) provided by TUKTAK STUDIO (the “Developer”) through the App Store and Google Play.</p>
 
   <h2>2. On-Device Local Storage</h2>
   <ul>
     <li>Shift schedules, shift types (including shift presets), payroll profiles, hourly or monthly wages, allowance rates, and payroll calculations you enter are stored only in the App’s local storage on your device.</li>
-    <li>The Developer operates no servers that store or process user data; the App communicates with Google Play only to verify or restore in-app purchases.</li>
+    <li>The Developer operates no servers that store or process user data; the App communicates with the App Store or Google Play only to verify or restore in-app purchases.</li>
     <li>The App requires no account or login and collects no personal information such as your name, email address, or phone number.</li>
     <li>Uninstalling the App also deletes the app data stored on your device. Export a JSON backup first if you need to keep your data.</li>
   </ul>
@@ -198,12 +198,12 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
     </thead>
     <tbody>
       <tr>
-        <td>Calendar<br><code>READ_CALENDAR</code>, <code>WRITE_CALENDAR</code></td>
-        <td>Accessed only when you choose to add or sync your shifts to your device calendar (such as Google or Samsung Calendar). Calendar data is processed on your device and is never sent to the Developer.</td>
+        <td>Calendar<br>iOS Calendar full access<br>Android <code>READ_CALENDAR</code>, <code>WRITE_CALENDAR</code></td>
+        <td>Accessed only when you choose to add or sync your shifts to the device calendar (iOS Calendar, Google Calendar, Samsung Calendar, and similar). Calendar data is processed on your device and is never sent to the Developer.</td>
       </tr>
       <tr>
-        <td>Notifications &amp; exact alarms<br><code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code></td>
-        <td>Used only to deliver the shift alarms you configure at the time you set.</td>
+        <td>Notifications<br>iOS notifications and Time Sensitive delivery<br>Android <code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code></td>
+        <td>Used only to deliver the shift alarms you configure at the time you set. On iOS the App requests Time Sensitive delivery so a shift alarm can appear during Focus.</td>
       </tr>
       <tr>
         <td>Battery optimization exemption<br><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td>
@@ -215,21 +215,21 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
       </tr>
     </tbody>
   </table>
-  <p class="note">Separately from the optional permissions above, basic network and billing permissions required for Google Play purchase verification and restoration may be used through the store billing library.</p>
+  <p class="note">Separately from the optional permissions above, basic network and billing features required for App Store or Google Play purchase verification and restoration may be used through the store billing library. Battery optimization exemption and run-after-reboot apply on Android only.</p>
 
   <h2>5. Export, Sharing, and Backup</h2>
   <ul>
     <li>Payslip PDF, Excel (<code>.xlsx</code>), calendar file (<code>.ics</code>), and JSON backup files, as well as schedule image sharing, are created only when you start the action yourself.</li>
-    <li>Generated files are passed only to the location or app you choose through the Android share sheet or file saver, and you control how they are stored or sent afterwards.</li>
+    <li>Generated files are passed only to the location or app you choose through the iOS share sheet, the Android share sheet, or the file saver, and you control how they are stored or sent afterwards.</li>
     <li>When you import a JSON backup, the file is read only on your device.</li>
   </ul>
 
-  <h2>6. In-App Purchases (Google Play Billing)</h2>
+  <h2>6. In-App Purchases (App Store and Google Play)</h2>
   <ul>
-    <li>In-app purchases for ShiftTile Pro (including monthly subscriptions and the one-time lifetime unlock) are processed exclusively through Google Play Billing.</li>
+    <li>In-app purchases for ShiftTile Pro (including monthly subscriptions and the one-time lifetime unlock) are processed through the App Store on iOS and Google Play Billing on Android.</li>
     <li>The Developer never sees or stores your payment card or billing account details.</li>
-    <li>The App communicates with Google Play to verify and restore purchases. Information processed by Google Play during app distribution and billing is governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
-    <li>Monthly subscriptions can be canceled anytime in Google Play.</li>
+    <li>The App communicates with the store to verify and restore purchases. Information processed by Apple is governed by the <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a>. Information processed by Google Play is governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
+    <li>Monthly subscriptions can be canceled anytime in App Store or Google Play account settings.</li>
   </ul>
 
   <h2>7. Children’s Privacy</h2>
