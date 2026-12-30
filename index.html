@@ -9,19 +9,19 @@
 <style>
 :root{--bg:#F7F5EE;--card:#FFFFFF;--ink:#15171C;--sub:#5A6070;--green:#16A34A;--mint:#E3F8EC;--line:#E4E0D6;--tint:#F3F0E9}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Noto Sans","Segoe UI",Roboto,sans-serif;line-height:1.7;font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Noto Sans JP","Noto Sans TC","Noto Sans","Segoe UI",Roboto,sans-serif;line-height:1.7;font-size:16px}
 header{position:sticky;top:0;background:rgba(247,245,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-.bar{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.5px}
 .logo{width:34px;height:34px;border-radius:9px;background:#1E2636;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;flex-shrink:0}
 .logo span{color:#22C55E}
-.langs{display:flex;gap:6px;flex-shrink:0}
-.langs button{border:1.5px solid #BFE9CF;background:#fff;color:#0E7A38;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.langs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+.langs button{border:1.5px solid #BFE9CF;background:#fff;color:#0E7A38;font-weight:700;font-size:13px;padding:6px 11px;border-radius:999px;cursor:pointer}
 .langs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 main{max-width:820px;margin:0 auto;padding:28px 20px 60px}
 .card{background:var(--card);border-radius:20px;padding:28px 26px;box-shadow:0 10px 30px rgba(20,25,40,.08)}
 article[lang="ko"]{word-break:keep-all;overflow-wrap:break-word}
-article[lang="en"]{overflow-wrap:break-word}
+article[lang="en"],article[lang="ja"],article[lang="zh-TW"],article[lang="vi"],article[lang="es"],article[lang="de"],article[lang="pt"]{overflow-wrap:break-word}
 h1{font-size:28px;line-height:1.3;margin:0 0 6px;letter-spacing:-.5px}
 .meta{color:var(--sub);font-size:14px;margin:0 0 18px;overflow-wrap:break-word}
 .meta code{overflow-wrap:anywhere}
@@ -46,6 +46,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
   body{font-size:15px}
   h1{font-size:24px}
   .card{padding:22px 18px;border-radius:16px}
+  .langs button{font-size:12px;padding:6px 10px}
   table,tbody,tr,td{display:block;width:100%}
   thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
   tr{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}
@@ -57,7 +58,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 </style>
 <noscript>
 <style>
-#doc-en[hidden]{display:block!important;margin-top:24px}
+article[hidden]{display:block!important;margin-top:24px}
 .langs{display:none!important}
 </style>
 </noscript>
@@ -69,6 +70,12 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
     <div class="langs" role="group" aria-label="Language">
       <button type="button" id="btn-ko" aria-pressed="true" aria-controls="doc-ko" onclick="setLang('ko')">한국어</button>
       <button type="button" id="btn-en" aria-pressed="false" aria-controls="doc-en" onclick="setLang('en')">English</button>
+      <button type="button" id="btn-ja" aria-pressed="false" aria-controls="doc-ja" onclick="setLang('ja')">日本語</button>
+      <button type="button" id="btn-zh-TW" aria-pressed="false" aria-controls="doc-zh-TW" onclick="setLang('zh-TW')">繁體中文</button>
+      <button type="button" id="btn-vi" aria-pressed="false" aria-controls="doc-vi" onclick="setLang('vi')">Tiếng Việt</button>
+      <button type="button" id="btn-es" aria-pressed="false" aria-controls="doc-es" onclick="setLang('es')">Español</button>
+      <button type="button" id="btn-de" aria-pressed="false" aria-controls="doc-de" onclick="setLang('de')">Deutsch</button>
+      <button type="button" id="btn-pt" aria-pressed="false" aria-controls="doc-pt" onclick="setLang('pt')">Português</button>
     </div>
   </div>
 </header>
@@ -77,7 +84,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 <!-- ===================== 한국어 ===================== -->
 <article class="card" id="doc-ko" lang="ko">
   <h1>ShiftTile 개인정보처리방침</h1>
-  <p class="meta">시행일: 2026년 12월 26일 · 개발자: 툭탁 스튜디오 (TUKTAK STUDIO) · 앱 식별자: <code>com.tuktakstudio.shifttile</code></p>
+  <p class="meta">최종 업데이트: 2026년 12월 30일 · 개발자: 툭탁 스튜디오 (TUKTAK STUDIO) · 앱 식별자: <code>com.tuktakstudio.shifttile</code></p>
 
   <div class="summary">
     <strong>요약</strong>
@@ -114,8 +121,12 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
         <td>이용자가 근무표를 기기의 기본 캘린더(iOS 캘린더, Google·삼성 캘린더 등)에 추가·동기화할 때만 접근합니다. 캘린더 데이터는 기기 안에서만 처리되며 개발자에게 전송되지 않습니다.</td>
       </tr>
       <tr>
-        <td>알림<br>iOS 알림 및 Time Sensitive<br>Android <code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code></td>
-        <td>이용자가 설정한 근무별 알람을 정해진 시각에 울리기 위해서만 사용합니다. iOS에서는 집중 모드 중에도 근무 시작 알림이 표시될 수 있도록 Time Sensitive 알림을 요청합니다.</td>
+        <td>알림<br>iOS 알림 및 Time Sensitive<br>Android <code>POST_NOTIFICATIONS</code></td>
+        <td>이용자가 설정한 근무별 알람을 정해진 시각에 울리고, 체험 기간 안내를 표시하기 위해서만 사용합니다. iOS에서는 집중 모드 중에도 근무 시작 알림이 표시될 수 있도록 Time Sensitive 알림을 요청합니다. 이 권한으로 데이터를 수집하거나 전송하지 않습니다.</td>
+      </tr>
+      <tr>
+        <td>정확한 알람<br>Android <code>SCHEDULE_EXACT_ALARM</code> · ‘알람 및 리마인더’</td>
+        <td>근무 알람이 제시간에 울리도록 하기 위해서만 사용합니다. 이 권한으로 데이터를 수집하거나 전송하지 않습니다.</td>
       </tr>
       <tr>
         <td>배터리 최적화 예외<br><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td>
@@ -127,7 +138,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
       </tr>
     </tbody>
   </table>
-  <p class="note">위 선택적 권한과 별도로, App Store 또는 Google Play 결제 확인·복원에 필요한 기본 네트워크·결제 기능은 스토어 결제 라이브러리를 통해 사용될 수 있습니다. Android의 배터리 최적화 예외와 재부팅 후 실행은 Android에서만 해당합니다.</p>
+  <p class="note">위 선택적 권한과 별도로, App Store 또는 Google Play 결제 확인·복원에 필요한 기본 네트워크·결제 기능은 스토어 결제 라이브러리를 통해 사용될 수 있습니다. Android의 정확한 알람, 배터리 최적화 예외, 재부팅 후 실행은 Android에서만 해당합니다.</p>
 
   <h2>5. 내보내기·공유·백업</h2>
   <ul>
@@ -151,7 +162,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
   <p>모든 앱 데이터는 이용자의 기기에만 보관됩니다. 이용자는 앱 안에서 데이터를 수정·삭제하거나, 앱을 삭제하여 기기 내 데이터를 삭제할 수 있습니다. 개발자가 별도로 보관하는 이용자 데이터는 없습니다.</p>
 
   <h2>9. 방침의 변경</h2>
-  <p>본 방침이 변경되는 경우 이 페이지에 변경 내용과 시행일을 게시합니다. 중요한 변경이 있을 때는 앱 또는 스토어 페이지를 통해서도 안내할 수 있습니다.</p>
+  <p>본 방침이 변경되는 경우 이 페이지에 변경 내용과 최종 업데이트 날짜를 게시합니다. 중요한 변경이 있을 때는 앱 또는 스토어 페이지를 통해서도 안내할 수 있습니다.</p>
 
   <h2>10. 문의</h2>
   <p>개인정보처리방침에 관한 문의는 아래로 연락해 주세요.</p>
@@ -165,7 +176,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 <!-- ===================== English ===================== -->
 <article class="card" id="doc-en" lang="en" hidden>
   <h1>ShiftTile Privacy Policy</h1>
-  <p class="meta">Effective date: December 26, 2026 · Developer: TUKTAK STUDIO (툭탁 스튜디오) · App ID: <code>com.tuktakstudio.shifttile</code></p>
+  <p class="meta">Last updated: December 30, 2026 · Developer: TUKTAK STUDIO (툭탁 스튜디오) · App ID: <code>com.tuktakstudio.shifttile</code></p>
 
   <div class="summary">
     <strong>Summary</strong>
@@ -202,8 +213,12 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
         <td>Accessed only when you choose to add or sync your shifts to the device calendar (iOS Calendar, Google Calendar, Samsung Calendar, and similar). Calendar data is processed on your device and is never sent to the Developer.</td>
       </tr>
       <tr>
-        <td>Notifications<br>iOS notifications and Time Sensitive delivery<br>Android <code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code></td>
-        <td>Used only to deliver the shift alarms you configure at the time you set. On iOS the App requests Time Sensitive delivery so a shift alarm can appear during Focus.</td>
+        <td>Notifications<br>iOS notifications and Time Sensitive delivery<br>Android <code>POST_NOTIFICATIONS</code></td>
+        <td>Used only to deliver the shift alarms you configure at the time you set, and to show the trial-period notice. On iOS the App requests Time Sensitive delivery so a shift alarm can appear during Focus. No data is collected or sent through this permission.</td>
+      </tr>
+      <tr>
+        <td>Exact alarms<br>Android <code>SCHEDULE_EXACT_ALARM</code> · Alarms &amp; reminders</td>
+        <td>Used only so shift alarms ring on time. No data is collected or sent through this permission.</td>
       </tr>
       <tr>
         <td>Battery optimization exemption<br><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td>
@@ -215,7 +230,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
       </tr>
     </tbody>
   </table>
-  <p class="note">Separately from the optional permissions above, basic network and billing features required for App Store or Google Play purchase verification and restoration may be used through the store billing library. Battery optimization exemption and run-after-reboot apply on Android only.</p>
+  <p class="note">Separately from the optional permissions above, basic network and billing features required for App Store or Google Play purchase verification and restoration may be used through the store billing library. Exact alarms, battery optimization exemption, and run-after-reboot apply on Android only.</p>
 
   <h2>5. Export, Sharing, and Backup</h2>
   <ul>
@@ -239,7 +254,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
   <p>All app data stays on your device. You can edit or delete data within the App, or uninstall the App to remove its local data. The Developer holds no separate copy of your data.</p>
 
   <h2>9. Changes to This Policy</h2>
-  <p>If this policy changes, the updated text and effective date will be posted on this page. Significant changes may also be announced in the App or on the store listing.</p>
+  <p>If this policy changes, the updated text and last-updated date will be posted on this page. Significant changes may also be announced in the App or on the store listing.</p>
 
   <h2>10. Contact</h2>
   <p>For questions about this privacy policy, please contact:</p>
@@ -250,38 +265,627 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
   </ul>
 </article>
 
+<!-- ===================== 日本語 ===================== -->
+<article class="card" id="doc-ja" lang="ja" hidden>
+  <h1>ShiftTile プライバシーポリシー</h1>
+  <p class="meta">最終更新日: 2026年12月30日 · 開発者: TUKTAK STUDIO · アプリID: <code>com.tuktakstudio.shifttile</code></p>
+
+  <div class="summary">
+    <strong>概要</strong>
+    <ul>
+      <li>ShiftTileは会員登録やログインが不要で、開発者は利用者の個人情報を収集しません。</li>
+      <li>勤務表、勤務タイプ、給与設定、時給、手当および計算結果は、利用者の端末内にのみ保存されます。</li>
+      <li>広告SDKや第三者の広告・分析トラッキングツールは使用せず、アプリ内購入の確認・復元時にのみ App Store または Google Play と通信します。</li>
+    </ul>
+  </div>
+
+  <h2>1. 適用範囲</h2>
+  <p>本ポリシーは、TUKTAK STUDIO（以下「開発者」）が App Store および Google Play を通じて提供する iOS・Android アプリ ShiftTile（以下「アプリ」）に適用されます。</p>
+
+  <h2>2. 端末内（ローカル）保存</h2>
+  <ul>
+    <li>利用者が入力した勤務予定、勤務タイプ（シフトのプリセットを含む）、給与プロファイル、時給・月給、各種手当の倍率および給与計算結果は、利用者の端末内ストレージにのみ保存されます。</li>
+    <li>開発者は利用者データを保存または処理する独自サーバーを運用しておらず、アプリ内購入の確認・復元時にのみ App Store または Google Play と通信します。</li>
+    <li>アプリはアカウント作成やログインを求めず、氏名・メールアドレス・電話番号などの個人情報を収集しません。</li>
+    <li>アプリを削除すると、端末に保存されたアプリデータも削除されます。必要なデータは削除前に JSON バックアップで保管してください。</li>
+  </ul>
+
+  <h2>3. 広告およびトラッキングなし</h2>
+  <p>アプリに広告SDKは含まれておらず、第三者の広告トラッキングや利用状況の分析（アナリティクス）ツールも使用しません。</p>
+
+  <h2>4. 任意の端末権限</h2>
+  <p>以下の権限はすべて任意であり、利用者が該当機能を自ら使うときだけ要求されます。許可しなくても、勤務表の作成や給与計算などの基本機能は利用できます。</p>
+  <table>
+    <thead>
+      <tr><th scope="col">権限</th><th scope="col">使用目的</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>カレンダー<br>iOS カレンダーへのフルアクセス<br>Android <code>READ_CALENDAR</code>、<code>WRITE_CALENDAR</code></td>
+        <td>利用者が勤務表を端末の標準カレンダー（iOSカレンダー、Google・Samsungカレンダーなど）に追加・同期するときだけアクセスします。カレンダーデータは端末内でのみ処理され、開発者には送信されません。</td>
+      </tr>
+      <tr>
+        <td>通知<br>iOS 通知および Time Sensitive<br>Android <code>POST_NOTIFICATIONS</code></td>
+        <td>利用者が設定した勤務ごとのアラームを指定時刻に鳴らし、体験期間のお知らせを表示するためだけに使用します。iOSでは、集中モード中でも勤務開始の通知が表示されるよう Time Sensitive 通知を要求します。この権限によってデータを収集したり送信したりすることはありません。</td>
+      </tr>
+      <tr>
+        <td>正確なアラーム<br>Android <code>SCHEDULE_EXACT_ALARM</code> · 「アラームとリマインダー」</td>
+        <td>勤務アラームが予定どおりに鳴るようにするためだけに使用します。この権限によってデータを収集したり送信したりすることはありません。</td>
+      </tr>
+      <tr>
+        <td>バッテリー最適化の除外<br><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td>
+        <td>任意です。端末が省電力状態のときに勤務アラームが遅れないよう、利用者が自ら設定できます。</td>
+      </tr>
+      <tr>
+        <td>再起動後の実行<br><code>RECEIVE_BOOT_COMPLETED</code></td>
+        <td>端末の再起動後に、利用者が設定した勤務アラームを再予約し、ホーム画面ウィジェットを更新するために使用します。</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">上記の任意権限とは別に、App Store または Google Play での購入確認・復元に必要な基本的なネットワーク・決済機能が、ストアの決済ライブラリを通じて使用される場合があります。Android の正確なアラーム、バッテリー最適化の除外、再起動後の実行は Android のみが対象です。</p>
+
+  <h2>5. 書き出し・共有・バックアップ</h2>
+  <ul>
+    <li>給与明細 PDF、Excel（<code>.xlsx</code>）、カレンダーファイル（<code>.ics</code>）、JSON バックアップファイルの作成、および勤務表画像の共有は、利用者が自ら実行したときだけ行われます。</li>
+    <li>生成されたファイルは、iOS の共有シート、Android の共有画面、またはファイル保存機能を通じて、利用者が選んだ場所またはアプリにのみ渡され、その後の保管・送信は利用者が管理します。</li>
+    <li>JSON バックアップを読み込むときも、ファイルは端末内でのみ読み取られます。</li>
+  </ul>
+
+  <h2>6. アプリ内購入（App Store および Google Play）</h2>
+  <ul>
+    <li>ShiftTile Pro の月額サブスクリプションおよび生涯利用（買い切り）など、アプリ内の有料商品の決済は、iOS では App Store、Android では Google Play の決済システムを通じて処理されます。</li>
+    <li>開発者は支払いカード情報や決済アカウント情報を閲覧したり保存したりしません。</li>
+    <li>アプリは購入の確認と購入の復元のために該当ストアと通信します。App Store が処理する情報には <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple のプライバシーポリシー</a>が、Google Play が処理する情報には <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a>が適用されます。</li>
+    <li>月額サブスクリプションは、App Store または Google Play のアカウント設定からいつでも解約できます。</li>
+  </ul>
+
+  <h2>7. 子どものプライバシー</h2>
+  <p>アプリは13歳未満（または現地法で定めるデジタル同意年齢未満）の子どもを対象としておらず、誰からも個人情報を収集しないため、子どもの個人情報も収集しません。</p>
+
+  <h2>8. データの保管および削除</h2>
+  <p>すべてのアプリデータは利用者の端末にのみ保管されます。利用者はアプリ内でデータを編集・削除するか、アプリを削除して端末内のデータを削除できます。開発者が別途保管する利用者データはありません。</p>
+
+  <h2>9. ポリシーの変更</h2>
+  <p>本ポリシーを変更する場合は、このページに変更内容と最終更新日を掲載します。重要な変更があるときは、アプリまたはストアページでも案内することがあります。</p>
+
+  <h2>10. お問い合わせ</h2>
+  <p>プライバシーポリシーに関するお問い合わせは、以下までご連絡ください。</p>
+  <ul>
+    <li>開発者: TUKTAK STUDIO</li>
+    <li>代表者（個人情報保護責任者）: Jeong Won（정원）</li>
+    <li>メール: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+  </ul>
+</article>
+
+<!-- ===================== 繁體中文 ===================== -->
+<article class="card" id="doc-zh-TW" lang="zh-TW" hidden>
+  <h1>ShiftTile 隱私權政策</h1>
+  <p class="meta">最後更新日期：2026年12月30日 · 開發者：TUKTAK STUDIO · 應用程式識別碼：<code>com.tuktakstudio.shifttile</code></p>
+
+  <div class="summary">
+    <strong>摘要</strong>
+    <ul>
+      <li>ShiftTile 不需要註冊或登入，開發者不會收集使用者的個人資料。</li>
+      <li>班表、班別類型、薪資設定、時薪、津貼與計算結果只儲存在您的裝置上。</li>
+      <li>本應用程式不含廣告 SDK，也不使用第三方廣告或分析追蹤工具；僅在確認或還原應用程式內購買時與 App Store 或 Google Play 通訊。</li>
+    </ul>
+  </div>
+
+  <h2>1. 適用範圍</h2>
+  <p>本政策適用於 TUKTAK STUDIO（以下稱「開發者」）透過 App Store 與 Google Play 提供的 iOS 與 Android 應用程式 ShiftTile（以下稱「本應用程式」）。</p>
+
+  <h2>2. 裝置內（本機）儲存</h2>
+  <ul>
+    <li>您輸入的班表、班別類型（含輪班預設）、薪資設定檔、時薪或月薪、各項津貼倍率與薪資計算結果，只儲存在您裝置上的本機儲存空間。</li>
+    <li>開發者沒有儲存或處理使用者資料的自有伺服器；本應用程式僅在確認或還原應用程式內購買時與 App Store 或 Google Play 通訊。</li>
+    <li>本應用程式不要求建立帳戶或登入，也不收集姓名、電子郵件地址或電話號碼等個人資料。</li>
+    <li>解除安裝本應用程式時，儲存在裝置上的應用程式資料也會一併刪除。若需保留資料，請先匯出 JSON 備份。</li>
+  </ul>
+
+  <h2>3. 無廣告、無追蹤</h2>
+  <p>本應用程式不含廣告 SDK，也不使用第三方廣告追蹤或使用行為分析工具。</p>
+
+  <h2>4. 選擇性裝置權限</h2>
+  <p>下列權限皆為選擇性，只有在您自行使用相關功能時才會請求。即使不允許，仍可使用編排班表與計算薪資等基本功能。</p>
+  <table>
+    <thead>
+      <tr><th scope="col">權限</th><th scope="col">使用目的</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>行事曆<br>iOS 行事曆完整取用<br>Android <code>READ_CALENDAR</code>、<code>WRITE_CALENDAR</code></td>
+        <td>僅在您選擇將班表加入或同步至裝置預設行事曆（iOS 行事曆、Google 或三星行事曆等）時取用。行事曆資料只在裝置內處理，不會傳送給開發者。</td>
+      </tr>
+      <tr>
+        <td>通知<br>iOS 通知與 Time Sensitive<br>Android <code>POST_NOTIFICATIONS</code></td>
+        <td>僅用於在您設定的時間發出各班別鬧鐘，以及顯示試用期間通知。在 iOS 上，本應用程式會請求 Time Sensitive 通知，以便在專注模式期間仍可顯示班別開始提醒。此權限不會收集或傳送任何資料。</td>
+      </tr>
+      <tr>
+        <td>精確鬧鐘<br>Android <code>SCHEDULE_EXACT_ALARM</code> · 「鬧鐘和提醒」</td>
+        <td>僅用於讓班別鬧鐘準時響起。此權限不會收集或傳送任何資料。</td>
+      </tr>
+      <tr>
+        <td>電池最佳化例外<br><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td>
+        <td>此為選擇性設定。您可自行允許，以免裝置處於省電狀態時班別鬧鐘延遲。</td>
+      </tr>
+      <tr>
+        <td>重新開機後執行<br><code>RECEIVE_BOOT_COMPLETED</code></td>
+        <td>用於在裝置重新啟動後，重新排定您設定的班別鬧鐘並更新主畫面小工具。</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">除上述選擇性權限外，確認與還原 App Store 或 Google Play 購買所需的基本網路與付款功能，可能會透過商店付款程式庫使用。Android 的精確鬧鐘、電池最佳化例外與重新開機後執行僅適用於 Android。</p>
+
+  <h2>5. 匯出、分享與備份</h2>
+  <ul>
+    <li>薪資單 PDF、Excel（<code>.xlsx</code>）、行事曆檔（<code>.ics</code>）、JSON 備份檔的產生，以及班表圖片分享，都只會在您自行啟動時進行。</li>
+    <li>產生的檔案只會透過 iOS 分享表單、Android 分享畫面或檔案儲存功能，傳送到您選擇的位置或應用程式，之後如何保存或傳送由您自行管理。</li>
+    <li>匯入 JSON 備份時，檔案也只會在裝置內讀取。</li>
+  </ul>
+
+  <h2>6. 應用程式內購買（App Store 與 Google Play）</h2>
+  <ul>
+    <li>ShiftTile Pro 月訂閱與終身使用權（一次性付款）等應用程式內付費商品，在 iOS 透過 App Store、在 Android 透過 Google Play 付款系統處理。</li>
+    <li>開發者不會查看或保存您的付款卡或付款帳戶資料。</li>
+    <li>本應用程式會與相關商店通訊，以確認與還原購買。App Store 處理的資訊適用 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple 隱私權政策</a>；Google Play 處理的資訊適用 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a>。</li>
+    <li>月訂閱可隨時在 App Store 或 Google Play 帳戶設定中取消。</li>
+  </ul>
+
+  <h2>7. 兒童隱私</h2>
+  <p>本應用程式並非以未滿 13 歲兒童（或當地法律規定的數位同意年齡）為對象。由於不會向任何人收集個人資料，因此也不會收集兒童的個人資料。</p>
+
+  <h2>8. 資料保存與刪除</h2>
+  <p>所有應用程式資料只保存在您的裝置上。您可以在應用程式內修改或刪除資料，或解除安裝應用程式以刪除裝置內資料。開發者沒有另行保存的使用者資料。</p>
+
+  <h2>9. 政策變更</h2>
+  <p>若本政策變更，將在此頁面公布變更內容與最後更新日期。如有重大變更，也可能透過應用程式或商店頁面告知。</p>
+
+  <h2>10. 聯絡方式</h2>
+  <p>如對本隱私權政策有任何疑問，請透過以下方式聯絡。</p>
+  <ul>
+    <li>開發者：TUKTAK STUDIO</li>
+    <li>代表人（個人資料保護負責人）：Jeong Won（정원）</li>
+    <li>電子郵件：<a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+  </ul>
+</article>
+
+<!-- ===================== Tiếng Việt ===================== -->
+<article class="card" id="doc-vi" lang="vi" hidden>
+  <h1>Chính sách quyền riêng tư của ShiftTile</h1>
+  <p class="meta">Cập nhật lần cuối: 30 tháng 12 năm 2026 · Nhà phát triển: TUKTAK STUDIO · Mã ứng dụng: <code>com.tuktakstudio.shifttile</code></p>
+
+  <div class="summary">
+    <strong>Tóm tắt</strong>
+    <ul>
+      <li>ShiftTile không yêu cầu đăng ký hay đăng nhập, và nhà phát triển không thu thập thông tin cá nhân của bạn.</li>
+      <li>Lịch ca, loại ca, hồ sơ lương, lương theo giờ, phụ cấp và kết quả tính toán chỉ được lưu trên thiết bị của bạn.</li>
+      <li>Ứng dụng không chứa SDK quảng cáo hay công cụ theo dõi quảng cáo hoặc phân tích của bên thứ ba, và chỉ liên lạc với App Store hoặc Google Play để xác minh hoặc khôi phục giao dịch mua.</li>
+    </ul>
+  </div>
+
+  <h2>1. Phạm vi áp dụng</h2>
+  <p>Chính sách này áp dụng cho ứng dụng iOS và Android ShiftTile (“Ứng dụng”) do TUKTAK STUDIO (“Nhà phát triển”) cung cấp qua App Store và Google Play.</p>
+
+  <h2>2. Lưu trữ trên thiết bị</h2>
+  <ul>
+    <li>Lịch ca, loại ca (kể cả mẫu ca xoay), hồ sơ lương, lương theo giờ hoặc theo tháng, hệ số phụ cấp và kết quả tính lương mà bạn nhập chỉ được lưu trong bộ nhớ cục bộ của Ứng dụng trên thiết bị.</li>
+    <li>Nhà phát triển không vận hành máy chủ lưu trữ hoặc xử lý dữ liệu người dùng; Ứng dụng chỉ liên lạc với App Store hoặc Google Play để xác minh hoặc khôi phục giao dịch mua trong ứng dụng.</li>
+    <li>Ứng dụng không yêu cầu tạo tài khoản hay đăng nhập, và không thu thập thông tin cá nhân như họ tên, địa chỉ email hay số điện thoại.</li>
+    <li>Gỡ Ứng dụng cũng xóa dữ liệu ứng dụng đã lưu trên thiết bị. Nếu cần giữ dữ liệu, hãy xuất bản sao lưu JSON trước.</li>
+  </ul>
+
+  <h2>3. Không quảng cáo, không theo dõi</h2>
+  <p>Ứng dụng không chứa SDK quảng cáo và không dùng công cụ theo dõi quảng cáo hay phân tích hành vi của bên thứ ba.</p>
+
+  <h2>4. Quyền thiết bị tùy chọn</h2>
+  <p>Mọi quyền dưới đây đều là tùy chọn và chỉ được yêu cầu khi bạn tự dùng tính năng liên quan. Dù không cấp quyền, bạn vẫn dùng được các tính năng cơ bản như lập lịch ca và tính lương.</p>
+  <table>
+    <thead>
+      <tr><th scope="col">Quyền</th><th scope="col">Mục đích sử dụng</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Lịch<br>Quyền truy cập đầy đủ Lịch trên iOS<br>Android <code>READ_CALENDAR</code>, <code>WRITE_CALENDAR</code></td>
+        <td>Chỉ truy cập khi bạn chọn thêm hoặc đồng bộ lịch ca vào lịch mặc định của thiết bị (Lịch iOS, Google Lịch, Lịch Samsung và tương tự). Dữ liệu lịch chỉ được xử lý trên thiết bị và không được gửi tới Nhà phát triển.</td>
+      </tr>
+      <tr>
+        <td>Thông báo<br>Thông báo iOS và Time Sensitive<br>Android <code>POST_NOTIFICATIONS</code></td>
+        <td>Chỉ dùng để phát báo thức ca bạn đã đặt đúng giờ đã chọn, và để hiển thị thông báo về thời gian dùng thử. Trên iOS, Ứng dụng yêu cầu gửi Time Sensitive để báo thức ca vẫn có thể hiện khi đang bật Tập trung. Quyền này không thu thập hay gửi bất kỳ dữ liệu nào.</td>
+      </tr>
+      <tr>
+        <td>Báo thức chính xác<br>Android <code>SCHEDULE_EXACT_ALARM</code> · Báo thức và lời nhắc</td>
+        <td>Chỉ dùng để báo thức ca reo đúng giờ. Quyền này không thu thập hay gửi bất kỳ dữ liệu nào.</td>
+      </tr>
+      <tr>
+        <td>Ngoại lệ tối ưu hóa pin<br><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td>
+        <td>Tùy chọn. Bạn có thể cho phép để báo thức ca không bị trễ khi thiết bị đang ở chế độ tiết kiệm pin.</td>
+      </tr>
+      <tr>
+        <td>Chạy sau khi khởi động lại<br><code>RECEIVE_BOOT_COMPLETED</code></td>
+        <td>Dùng để đặt lại báo thức ca bạn đã cấu hình và làm mới tiện ích màn hình chính sau khi thiết bị khởi động lại.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Ngoài các quyền tùy chọn ở trên, các tính năng mạng và thanh toán cơ bản cần để xác minh và khôi phục giao dịch trên App Store hoặc Google Play có thể được dùng thông qua thư viện thanh toán của cửa hàng. Báo thức chính xác, ngoại lệ tối ưu hóa pin và chạy sau khi khởi động lại chỉ áp dụng trên Android.</p>
+
+  <h2>5. Xuất, chia sẻ và sao lưu</h2>
+  <ul>
+    <li>Tạo phiếu lương PDF, Excel (<code>.xlsx</code>), tệp lịch (<code>.ics</code>), tệp sao lưu JSON và chia sẻ ảnh lịch ca chỉ diễn ra khi bạn tự khởi động thao tác đó.</li>
+    <li>Tệp được tạo chỉ được chuyển tới vị trí hoặc ứng dụng bạn chọn qua bảng chia sẻ iOS, bảng chia sẻ Android hoặc trình lưu tệp, và bạn tự quản lý việc lưu trữ hay gửi đi sau đó.</li>
+    <li>Khi nhập bản sao lưu JSON, tệp chỉ được đọc trên thiết bị của bạn.</li>
+  </ul>
+
+  <h2>6. Mua trong ứng dụng (App Store và Google Play)</h2>
+  <ul>
+    <li>Các giao dịch mua trong ứng dụng của ShiftTile Pro (gồm gói đăng ký theo tháng và quyền dùng trọn đời mua một lần) được xử lý qua App Store trên iOS và Google Play Billing trên Android.</li>
+    <li>Nhà phát triển không xem hay lưu thông tin thẻ thanh toán hoặc tài khoản thanh toán của bạn.</li>
+    <li>Ứng dụng liên lạc với cửa hàng để xác minh và khôi phục giao dịch mua. Thông tin do Apple xử lý tuân theo <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Chính sách quyền riêng tư của Apple</a>. Thông tin do Google Play xử lý tuân theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Chính sách quyền riêng tư của Google</a>.</li>
+    <li>Gói đăng ký theo tháng có thể hủy bất kỳ lúc nào trong phần cài đặt tài khoản App Store hoặc Google Play.</li>
+  </ul>
+
+  <h2>7. Quyền riêng tư của trẻ em</h2>
+  <p>Ứng dụng không hướng tới trẻ em dưới 13 tuổi (hoặc độ tuổi đồng ý kỹ thuật số theo luật địa phương). Vì không thu thập thông tin cá nhân từ bất kỳ ai, Ứng dụng cũng không thu thập thông tin cá nhân của trẻ em.</p>
+
+  <h2>8. Lưu giữ và xóa dữ liệu</h2>
+  <p>Mọi dữ liệu ứng dụng chỉ nằm trên thiết bị của bạn. Bạn có thể sửa hoặc xóa dữ liệu trong Ứng dụng, hoặc gỡ Ứng dụng để xóa dữ liệu cục bộ. Nhà phát triển không giữ bản sao riêng dữ liệu của bạn.</p>
+
+  <h2>9. Thay đổi chính sách</h2>
+  <p>Nếu chính sách này thay đổi, nội dung cập nhật và ngày cập nhật lần cuối sẽ được đăng trên trang này. Thay đổi quan trọng cũng có thể được thông báo trong Ứng dụng hoặc trên trang cửa hàng.</p>
+
+  <h2>10. Liên hệ</h2>
+  <p>Nếu có câu hỏi về chính sách quyền riêng tư này, vui lòng liên hệ:</p>
+  <ul>
+    <li>Nhà phát triển: TUKTAK STUDIO</li>
+    <li>Người đại diện (cán bộ bảo vệ dữ liệu): Jeong Won (정원)</li>
+    <li>Email: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+  </ul>
+</article>
+
+<!-- ===================== Español ===================== -->
+<article class="card" id="doc-es" lang="es" hidden>
+  <h1>Política de privacidad de ShiftTile</h1>
+  <p class="meta">Última actualización: 30 de diciembre de 2026 · Desarrollador: TUKTAK STUDIO · ID de la app: <code>com.tuktakstudio.shifttile</code></p>
+
+  <div class="summary">
+    <strong>Resumen</strong>
+    <ul>
+      <li>ShiftTile no requiere registro ni inicio de sesión, y el desarrollador no recopila información personal.</li>
+      <li>Tus horarios de turno, tipos de turno, perfiles de nómina, tarifas por hora, complementos y cálculos se guardan solo en tu dispositivo.</li>
+      <li>La aplicación no incluye SDK de publicidad ni herramientas de seguimiento publicitario o analítica de terceros, y solo se comunica con App Store o Google Play para verificar o restaurar compras.</li>
+    </ul>
+  </div>
+
+  <h2>1. Ámbito</h2>
+  <p>Esta política se aplica a la aplicación iOS y Android ShiftTile (la “Aplicación”) que TUKTAK STUDIO (el “Desarrollador”) ofrece a través de App Store y Google Play.</p>
+
+  <h2>2. Almacenamiento local en el dispositivo</h2>
+  <ul>
+    <li>Los horarios de turno, los tipos de turno (incluidos los preajustes de rotación), los perfiles de nómina, el salario por hora o mensual, los multiplicadores de complementos y los cálculos de nómina que introduces se guardan solo en el almacenamiento local de la Aplicación en tu dispositivo.</li>
+    <li>El Desarrollador no opera servidores que almacenen o procesen datos de usuarios; la Aplicación solo se comunica con App Store o Google Play para verificar o restaurar compras en la aplicación.</li>
+    <li>La Aplicación no exige crear una cuenta ni iniciar sesión, y no recopila información personal como tu nombre, correo electrónico o número de teléfono.</li>
+    <li>Al desinstalar la Aplicación también se eliminan los datos guardados en el dispositivo. Si necesitas conservarlos, exporta antes una copia de seguridad JSON.</li>
+  </ul>
+
+  <h2>3. Sin anuncios ni seguimiento</h2>
+  <p>La Aplicación no incluye SDK de publicidad y no usa herramientas de seguimiento publicitario ni de análisis de uso de terceros.</p>
+
+  <h2>4. Permisos opcionales del dispositivo</h2>
+  <p>Todos los permisos siguientes son opcionales y solo se solicitan cuando eliges usar la función relacionada. Las funciones principales, como crear tu horario y calcular el pago, funcionan sin ellos.</p>
+  <table>
+    <thead>
+      <tr><th scope="col">Permiso</th><th scope="col">Finalidad</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Calendario<br>Acceso completo al Calendario de iOS<br>Android <code>READ_CALENDAR</code>, <code>WRITE_CALENDAR</code></td>
+        <td>Solo se accede cuando eliges añadir o sincronizar tus turnos con el calendario del dispositivo (Calendario de iOS, Google Calendar, Calendario de Samsung y similares). Los datos del calendario se tratan en tu dispositivo y nunca se envían al Desarrollador.</td>
+      </tr>
+      <tr>
+        <td>Notificaciones<br>Notificaciones de iOS y entrega Time Sensitive<br>Android <code>POST_NOTIFICATIONS</code></td>
+        <td>Se usan solo para emitir las alarmas de turno que configures a la hora que indiques y para mostrar el aviso del periodo de prueba. En iOS, la Aplicación solicita la entrega Time Sensitive para que una alarma de turno pueda aparecer durante el modo Concentración. Este permiso no recopila ni envía ningún dato.</td>
+      </tr>
+      <tr>
+        <td>Alarmas exactas<br>Android <code>SCHEDULE_EXACT_ALARM</code> · Alarmas y recordatorios</td>
+        <td>Se usan solo para que las alarmas de turno suenen a tiempo. Este permiso no recopila ni envía ningún dato.</td>
+      </tr>
+      <tr>
+        <td>Exención de optimización de batería<br><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td>
+        <td>Opcional. Puedes permitirlo para que las alarmas de turno no se retrasen mientras el dispositivo está en modo de ahorro de batería.</td>
+      </tr>
+      <tr>
+        <td>Ejecución tras el reinicio<br><code>RECEIVE_BOOT_COMPLETED</code></td>
+        <td>Se usa para reprogramar las alarmas de turno que hayas configurado y actualizar el widget de la pantalla de inicio después de reiniciar el dispositivo.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Además de los permisos opcionales anteriores, las funciones básicas de red y facturación necesarias para verificar y restaurar compras en App Store o Google Play pueden usarse a través de la biblioteca de facturación de la tienda. Las alarmas exactas, la exención de optimización de batería y la ejecución tras el reinicio se aplican solo en Android.</p>
+
+  <h2>5. Exportación, uso compartido y copia de seguridad</h2>
+  <ul>
+    <li>La creación de la nómina en PDF, Excel (<code>.xlsx</code>), archivo de calendario (<code>.ics</code>) y copia de seguridad JSON, así como el uso compartido de la imagen del horario, solo se realizan cuando tú inicias la acción.</li>
+    <li>Los archivos generados se entregan solo a la ubicación o aplicación que elijas mediante la hoja de uso compartido de iOS, la hoja de uso compartido de Android o el guardado de archivos, y tú decides cómo se almacenan o envían después.</li>
+    <li>Al importar una copia de seguridad JSON, el archivo se lee solo en tu dispositivo.</li>
+  </ul>
+
+  <h2>6. Compras en la aplicación (App Store y Google Play)</h2>
+  <ul>
+    <li>Las compras en la aplicación de ShiftTile Pro (incluidas las suscripciones mensuales y el desbloqueo de por vida de pago único) se procesan a través de App Store en iOS y de Google Play Billing en Android.</li>
+    <li>El Desarrollador nunca ve ni guarda los datos de tu tarjeta ni de tu cuenta de facturación.</li>
+    <li>La Aplicación se comunica con la tienda para verificar y restaurar las compras. La información que trata Apple se rige por la <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Política de privacidad de Apple</a>. La información que trata Google Play se rige por la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a>.</li>
+    <li>Las suscripciones mensuales se pueden cancelar en cualquier momento en los ajustes de la cuenta de App Store o Google Play.</li>
+  </ul>
+
+  <h2>7. Privacidad de los menores</h2>
+  <p>La Aplicación no está dirigida a menores de 13 años (o de la edad de consentimiento digital aplicable según la ley local). Como no recopila información personal de nadie, tampoco recopila información personal de menores.</p>
+
+  <h2>8. Conservación y eliminación de datos</h2>
+  <p>Todos los datos de la aplicación permanecen en tu dispositivo. Puedes editar o eliminar datos dentro de la Aplicación, o desinstalarla para borrar sus datos locales. El Desarrollador no conserva una copia aparte de tus datos.</p>
+
+  <h2>9. Cambios en esta política</h2>
+  <p>Si esta política cambia, el texto actualizado y la fecha de última actualización se publicarán en esta página. Los cambios importantes también pueden anunciarse en la Aplicación o en la ficha de la tienda.</p>
+
+  <h2>10. Contacto</h2>
+  <p>Si tienes preguntas sobre esta política de privacidad, contacta con:</p>
+  <ul>
+    <li>Desarrollador: TUKTAK STUDIO</li>
+    <li>Representante (responsable de privacidad): Jeong Won (정원)</li>
+    <li>Correo electrónico: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+  </ul>
+</article>
+
+<!-- ===================== Deutsch ===================== -->
+<article class="card" id="doc-de" lang="de" hidden>
+  <h1>Datenschutzerklärung für ShiftTile</h1>
+  <p class="meta">Zuletzt aktualisiert: 30. Dezember 2026 · Entwickler: TUKTAK STUDIO · App-ID: <code>com.tuktakstudio.shifttile</code></p>
+
+  <div class="summary">
+    <strong>Kurzfassung</strong>
+    <ul>
+      <li>ShiftTile erfordert keine Registrierung und keine Anmeldung, und der Entwickler erhebt keine personenbezogenen Daten.</li>
+      <li>Ihre Schichtpläne, Schichtarten, Lohnprofile, Stundenlöhne, Zulagen und Berechnungen werden nur auf Ihrem Gerät gespeichert.</li>
+      <li>Die App enthält keine Werbe-SDKs und keine Tracking- oder Analysetools Dritter und kommuniziert nur zur Prüfung oder Wiederherstellung von Käufen mit dem App Store oder Google Play.</li>
+    </ul>
+  </div>
+
+  <h2>1. Geltungsbereich</h2>
+  <p>Diese Erklärung gilt für die iOS- und Android-App ShiftTile (die „App“), die TUKTAK STUDIO (der „Entwickler“) über den App Store und Google Play bereitstellt.</p>
+
+  <h2>2. Lokale Speicherung auf dem Gerät</h2>
+  <ul>
+    <li>Schichtpläne, Schichtarten (einschließlich Schichtvorlagen), Lohnprofile, Stunden- oder Monatslöhne, Zulagensätze und Lohnberechnungen, die Sie eingeben, werden nur im lokalen Speicher der App auf Ihrem Gerät gespeichert.</li>
+    <li>Der Entwickler betreibt keine Server, die Nutzerdaten speichern oder verarbeiten; die App kommuniziert nur zur Prüfung oder Wiederherstellung von In-App-Käufen mit dem App Store oder Google Play.</li>
+    <li>Die App verlangt kein Konto und keine Anmeldung und erhebt keine personenbezogenen Daten wie Name, E-Mail-Adresse oder Telefonnummer.</li>
+    <li>Wenn Sie die App deinstallieren, werden auch die auf dem Gerät gespeicherten App-Daten gelöscht. Exportieren Sie zuvor ein JSON-Backup, wenn Sie Ihre Daten behalten möchten.</li>
+  </ul>
+
+  <h2>3. Keine Werbung, kein Tracking</h2>
+  <p>Die App enthält keine Werbe-SDKs und verwendet keine Werbe-Tracking- oder Nutzungsanalyse-Tools Dritter.</p>
+
+  <h2>4. Optionale Geräteberechtigungen</h2>
+  <p>Alle folgenden Berechtigungen sind optional und werden nur angefordert, wenn Sie die zugehörige Funktion selbst nutzen. Grundfunktionen wie das Erstellen Ihres Plans und die Lohnberechnung funktionieren auch ohne sie.</p>
+  <table>
+    <thead>
+      <tr><th scope="col">Berechtigung</th><th scope="col">Zweck</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Kalender<br>Vollzugriff auf den iOS-Kalender<br>Android <code>READ_CALENDAR</code>, <code>WRITE_CALENDAR</code></td>
+        <td>Der Zugriff erfolgt nur, wenn Sie Ihre Schichten zum Gerätekalender hinzufügen oder synchronisieren (iOS-Kalender, Google Kalender, Samsung Kalender und ähnliche). Kalenderdaten werden auf Ihrem Gerät verarbeitet und niemals an den Entwickler gesendet.</td>
+      </tr>
+      <tr>
+        <td>Benachrichtigungen<br>iOS-Benachrichtigungen und Time Sensitive<br>Android <code>POST_NOTIFICATIONS</code></td>
+        <td>Werden nur verwendet, um die von Ihnen eingerichteten Schichtalarme zur festgelegten Zeit auszulösen und den Hinweis zur Testphase anzuzeigen. Unter iOS fordert die App die Time-Sensitive-Zustellung an, damit ein Schichtalarm auch im Fokus-Modus erscheinen kann. Über diese Berechtigung werden keine Daten erhoben oder gesendet.</td>
+      </tr>
+      <tr>
+        <td>Genaue Alarme<br>Android <code>SCHEDULE_EXACT_ALARM</code> · Alarme &amp; Erinnerungen</td>
+        <td>Werden nur verwendet, damit Schichtalarme pünktlich klingeln. Über diese Berechtigung werden keine Daten erhoben oder gesendet.</td>
+      </tr>
+      <tr>
+        <td>Ausnahme von der Akku-Optimierung<br><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td>
+        <td>Optional. Sie können dies zulassen, damit Schichtalarme nicht verzögert werden, während sich das Gerät im Energiesparmodus befindet.</td>
+      </tr>
+      <tr>
+        <td>Ausführung nach Neustart<br><code>RECEIVE_BOOT_COMPLETED</code></td>
+        <td>Wird verwendet, um Ihre eingerichteten Schichtalarme nach einem Geräteneustart neu zu planen und das Widget auf dem Startbildschirm zu aktualisieren.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Unabhängig von den optionalen Berechtigungen oben können grundlegende Netzwerk- und Abrechnungsfunktionen, die zur Prüfung und Wiederherstellung von Käufen im App Store oder bei Google Play erforderlich sind, über die Abrechnungsbibliothek des Stores verwendet werden. Genaue Alarme, die Ausnahme von der Akku-Optimierung und die Ausführung nach Neustart gelten nur unter Android.</p>
+
+  <h2>5. Export, Teilen und Backup</h2>
+  <ul>
+    <li>Die Erstellung von Lohnabrechnungs-PDF, Excel (<code>.xlsx</code>), Kalenderdatei (<code>.ics</code>) und JSON-Backup sowie das Teilen des Planbilds erfolgen nur, wenn Sie die Aktion selbst starten.</li>
+    <li>Erzeugte Dateien werden nur an den Ort oder die App übergeben, die Sie über das iOS-Teilen-Menü, das Android-Teilen-Menü oder die Dateispeicherung wählen. Wie sie danach gespeichert oder gesendet werden, bestimmen Sie.</li>
+    <li>Beim Import eines JSON-Backups wird die Datei nur auf Ihrem Gerät gelesen.</li>
+  </ul>
+
+  <h2>6. In-App-Käufe (App Store und Google Play)</h2>
+  <ul>
+    <li>In-App-Käufe für ShiftTile Pro (einschließlich Monatsabonnements und der einmaligen lebenslangen Freischaltung) werden unter iOS über den App Store und unter Android über Google Play Billing abgewickelt.</li>
+    <li>Der Entwickler sieht oder speichert niemals Ihre Zahlungskarten- oder Rechnungskonto-Daten.</li>
+    <li>Die App kommuniziert mit dem Store, um Käufe zu prüfen und wiederherzustellen. Informationen, die Apple verarbeitet, unterliegen der <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Datenschutzrichtlinie von Apple</a>. Informationen, die Google Play verarbeitet, unterliegen der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.</li>
+    <li>Monatsabonnements können jederzeit in den Kontoeinstellungen des App Store oder von Google Play gekündigt werden.</li>
+  </ul>
+
+  <h2>7. Datenschutz von Kindern</h2>
+  <p>Die App richtet sich nicht an Kinder unter 13 Jahren (oder unter dem nach lokalem Recht geltenden Alter für die digitale Einwilligung). Da sie von niemandem personenbezogene Daten erhebt, erhebt sie auch keine personenbezogenen Daten von Kindern.</p>
+
+  <h2>8. Aufbewahrung und Löschung von Daten</h2>
+  <p>Alle App-Daten bleiben auf Ihrem Gerät. Sie können Daten in der App bearbeiten oder löschen oder die App deinstallieren, um die lokalen Daten zu entfernen. Der Entwickler hält keine gesonderte Kopie Ihrer Daten.</p>
+
+  <h2>9. Änderungen dieser Erklärung</h2>
+  <p>Wenn sich diese Erklärung ändert, werden der aktualisierte Text und das Datum der letzten Aktualisierung auf dieser Seite veröffentlicht. Wesentliche Änderungen können auch in der App oder auf der Store-Seite angekündigt werden.</p>
+
+  <h2>10. Kontakt</h2>
+  <p>Bei Fragen zu dieser Datenschutzerklärung wenden Sie sich bitte an:</p>
+  <ul>
+    <li>Entwickler: TUKTAK STUDIO</li>
+    <li>Vertretungsberechtigte Person (Datenschutzbeauftragte): Jeong Won (정원)</li>
+    <li>E-Mail: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+  </ul>
+</article>
+
+<!-- ===================== Português ===================== -->
+<article class="card" id="doc-pt" lang="pt" hidden>
+  <h1>Política de Privacidade do ShiftTile</h1>
+  <p class="meta">Última atualização: 30 de dezembro de 2026 · Desenvolvedor: TUKTAK STUDIO · ID do aplicativo: <code>com.tuktakstudio.shifttile</code></p>
+
+  <div class="summary">
+    <strong>Resumo</strong>
+    <ul>
+      <li>O ShiftTile não exige cadastro nem login, e o desenvolvedor não coleta informações pessoais.</li>
+      <li>Suas escalas de turno, tipos de turno, perfis de pagamento, valores por hora, adicionais e cálculos ficam armazenados somente no seu dispositivo.</li>
+      <li>O aplicativo não contém SDKs de anúncios nem ferramentas de rastreamento publicitário ou análise de terceiros e só se comunica com a App Store ou o Google Play para verificar ou restaurar compras.</li>
+    </ul>
+  </div>
+
+  <h2>1. Escopo</h2>
+  <p>Esta política se aplica ao aplicativo iOS e Android ShiftTile (o “Aplicativo”) fornecido pela TUKTAK STUDIO (o “Desenvolvedor”) por meio da App Store e do Google Play.</p>
+
+  <h2>2. Armazenamento local no dispositivo</h2>
+  <ul>
+    <li>As escalas de turno, os tipos de turno (incluindo predefinições de revezamento), os perfis de pagamento, o salário por hora ou mensal, os multiplicadores de adicionais e os cálculos de pagamento que você informa ficam armazenados somente no armazenamento local do Aplicativo no seu dispositivo.</li>
+    <li>O Desenvolvedor não opera servidores que armazenem ou processem dados de usuários; o Aplicativo só se comunica com a App Store ou o Google Play para verificar ou restaurar compras no aplicativo.</li>
+    <li>O Aplicativo não exige criação de conta nem login e não coleta informações pessoais como nome, e-mail ou número de telefone.</li>
+    <li>Desinstalar o Aplicativo também apaga os dados salvos no dispositivo. Se precisar manter os dados, exporte antes um backup JSON.</li>
+  </ul>
+
+  <h2>3. Sem anúncios e sem rastreamento</h2>
+  <p>O Aplicativo não contém SDKs de anúncios e não usa ferramentas de rastreamento publicitário nem de análise de uso de terceiros.</p>
+
+  <h2>4. Permissões opcionais do dispositivo</h2>
+  <p>Todas as permissões abaixo são opcionais e só são solicitadas quando você escolhe usar o recurso correspondente. Recursos principais, como montar a escala e calcular o pagamento, funcionam sem elas.</p>
+  <table>
+    <thead>
+      <tr><th scope="col">Permissão</th><th scope="col">Finalidade</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Calendário<br>Acesso completo ao Calendário no iOS<br>Android <code>READ_CALENDAR</code>, <code>WRITE_CALENDAR</code></td>
+        <td>O acesso ocorre somente quando você escolhe adicionar ou sincronizar seus turnos com o calendário do dispositivo (Calendário do iOS, Google Agenda, Calendário Samsung e similares). Os dados do calendário são tratados no seu dispositivo e nunca são enviados ao Desenvolvedor.</td>
+      </tr>
+      <tr>
+        <td>Notificações<br>Notificações do iOS e entrega Time Sensitive<br>Android <code>POST_NOTIFICATIONS</code></td>
+        <td>Usadas somente para disparar os alarmes de turno que você configurar no horário definido e para mostrar o aviso do período de teste. No iOS, o Aplicativo solicita a entrega Time Sensitive para que um alarme de turno possa aparecer durante o modo Foco. Essa permissão não coleta nem envia nenhum dado.</td>
+      </tr>
+      <tr>
+        <td>Alarmes exatos<br>Android <code>SCHEDULE_EXACT_ALARM</code> · Alarmes e lembretes</td>
+        <td>Usados somente para que os alarmes de turno toquem no horário certo. Essa permissão não coleta nem envia nenhum dado.</td>
+      </tr>
+      <tr>
+        <td>Isenção da otimização de bateria<br><code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td>
+        <td>Opcional. Você pode permitir para que os alarmes de turno não atrasem enquanto o dispositivo estiver no modo de economia de bateria.</td>
+      </tr>
+      <tr>
+        <td>Execução após reinício<br><code>RECEIVE_BOOT_COMPLETED</code></td>
+        <td>Usada para reagendar os alarmes de turno que você configurou e atualizar o widget da tela inicial depois que o dispositivo reinicia.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Além das permissões opcionais acima, os recursos básicos de rede e cobrança necessários para verificar e restaurar compras na App Store ou no Google Play podem ser usados por meio da biblioteca de cobrança da loja. Alarmes exatos, isenção da otimização de bateria e execução após reinício aplicam-se somente no Android.</p>
+
+  <h2>5. Exportação, compartilhamento e backup</h2>
+  <ul>
+    <li>A criação do holerite em PDF, Excel (<code>.xlsx</code>), arquivo de calendário (<code>.ics</code>) e backup JSON, bem como o compartilhamento da imagem da escala, só ocorre quando você inicia a ação.</li>
+    <li>Os arquivos gerados são entregues somente ao local ou aplicativo que você escolher pela folha de compartilhamento do iOS, pela folha de compartilhamento do Android ou pelo salvamento de arquivos, e você controla como eles são armazenados ou enviados depois.</li>
+    <li>Ao importar um backup JSON, o arquivo é lido somente no seu dispositivo.</li>
+  </ul>
+
+  <h2>6. Compras no aplicativo (App Store e Google Play)</h2>
+  <ul>
+    <li>As compras no aplicativo do ShiftTile Pro (incluindo assinaturas mensais e o desbloqueio vitalício de pagamento único) são processadas pela App Store no iOS e pelo Google Play Billing no Android.</li>
+    <li>O Desenvolvedor nunca vê nem armazena dados do seu cartão ou da sua conta de cobrança.</li>
+    <li>O Aplicativo se comunica com a loja para verificar e restaurar compras. As informações tratadas pela Apple são regidas pela <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Política de Privacidade da Apple</a>. As informações tratadas pelo Google Play são regidas pela <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.</li>
+    <li>As assinaturas mensais podem ser canceladas a qualquer momento nas configurações da conta da App Store ou do Google Play.</li>
+  </ul>
+
+  <h2>7. Privacidade de crianças</h2>
+  <p>O Aplicativo não é direcionado a crianças menores de 13 anos (ou da idade de consentimento digital aplicável segundo a lei local). Como não coleta informações pessoais de ninguém, também não coleta informações pessoais de crianças.</p>
+
+  <h2>8. Retenção e exclusão de dados</h2>
+  <p>Todos os dados do aplicativo permanecem no seu dispositivo. Você pode editar ou excluir dados no Aplicativo, ou desinstalá-lo para remover os dados locais. O Desenvolvedor não mantém uma cópia separada dos seus dados.</p>
+
+  <h2>9. Alterações nesta política</h2>
+  <p>Se esta política mudar, o texto atualizado e a data da última atualização serão publicados nesta página. Alterações importantes também podem ser anunciadas no Aplicativo ou na página da loja.</p>
+
+  <h2>10. Contato</h2>
+  <p>Em caso de dúvidas sobre esta política de privacidade, entre em contato:</p>
+  <ul>
+    <li>Desenvolvedor: TUKTAK STUDIO</li>
+    <li>Representante (encarregado de privacidade): Jeong Won (정원)</li>
+    <li>E-mail: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+  </ul>
+</article>
+
 </main>
 <footer>© 2026 TUKTAK STUDIO · ShiftTile · com.tuktakstudio.shifttile</footer>
 
 <script>
+var LANGS = ['ko','en','ja','zh-TW','vi','es','de','pt'];
+var TITLES = {
+  ko: 'ShiftTile 개인정보처리방침 · Privacy Policy',
+  en: 'ShiftTile Privacy Policy',
+  ja: 'ShiftTile プライバシーポリシー',
+  'zh-TW': 'ShiftTile 隱私權政策',
+  vi: 'Chính sách quyền riêng tư của ShiftTile',
+  es: 'Política de privacidad de ShiftTile',
+  de: 'Datenschutzerklärung für ShiftTile',
+  pt: 'Política de Privacidade do ShiftTile'
+};
+function normalizeLang(raw){
+  if (!raw) return null;
+  var s = String(raw).trim().replace('_','-');
+  var lower = s.toLowerCase();
+  if (lower === 'zh-tw' || lower === 'zh-hant' || lower.indexOf('zh-tw') === 0 || lower.indexOf('zh-hant') === 0 || lower === 'zh-hk' || lower === 'zh-mo') return 'zh-TW';
+  for (var i = 0; i < LANGS.length; i++) {
+    if (LANGS[i].toLowerCase() === lower) return LANGS[i];
+    if (LANGS[i] !== 'zh-TW' && lower.indexOf(LANGS[i].toLowerCase() + '-') === 0) return LANGS[i];
+  }
+  return null;
+}
+function detectLang(){
+  var q = normalizeLang(new URLSearchParams(location.search).get('lang'));
+  if (q) return q;
+  var h = normalizeLang((location.hash || '').replace('#',''));
+  if (h) return h;
+  var nav = (navigator.language || navigator.userLanguage || 'ko');
+  var matched = normalizeLang(nav);
+  if (matched) return matched;
+  var primary = String(nav).toLowerCase().split('-')[0];
+  matched = normalizeLang(primary);
+  if (matched) return matched;
+  return primary === 'ko' ? 'ko' : 'en';
+}
 function setLang(l){
-  var lang = (l === 'en') ? 'en' : 'ko';
-  var ko = document.getElementById('doc-ko'), en = document.getElementById('doc-en');
-  if (!ko || !en) return;
-  ko.hidden = (lang !== 'ko');
-  en.hidden = (lang !== 'en');
-  var btnKo = document.getElementById('btn-ko'), btnEn = document.getElementById('btn-en');
-  if (btnKo) btnKo.setAttribute('aria-pressed', String(lang === 'ko'));
-  if (btnEn) btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+  var lang = normalizeLang(l) || 'ko';
+  for (var i = 0; i < LANGS.length; i++) {
+    var code = LANGS[i];
+    var doc = document.getElementById('doc-' + code);
+    var btn = document.getElementById('btn-' + code);
+    if (doc) doc.hidden = code !== lang;
+    if (btn) btn.setAttribute('aria-pressed', String(code === lang));
+  }
   document.documentElement.lang = lang;
-  document.title = lang === 'ko'
-    ? 'ShiftTile 개인정보처리방침 · Privacy Policy'
-    : 'ShiftTile Privacy Policy · 개인정보처리방침';
+  if (TITLES[lang]) document.title = TITLES[lang];
   try { localStorage.setItem('shifttile_policy_lang', lang); } catch(e){}
   if (history.replaceState) {
-    try { history.replaceState(null, '', '#' + lang); } catch(e){}
+    try {
+      var url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      url.hash = '';
+      history.replaceState(null, '', url.pathname + url.search);
+    } catch(e){}
   }
 }
 (function(){
-  var l = null;
-  var h = (location.hash || '').replace('#', '').toLowerCase();
-  if (h === 'en' || h === 'ko') l = h;
-  if (!l) { try { l = localStorage.getItem('shifttile_policy_lang'); } catch(e){} }
-  if (!l) { l = (navigator.language || 'ko').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en'; }
-  setLang(l);
+  var stored = null;
+  try { stored = normalizeLang(localStorage.getItem('shifttile_policy_lang')); } catch(e){}
+  var q = normalizeLang(new URLSearchParams(location.search).get('lang'));
+  var h = normalizeLang((location.hash || '').replace('#',''));
+  setLang(q || h || stored || detectLang());
   window.addEventListener('hashchange', function(){
-    var nh = (location.hash || '').replace('#', '').toLowerCase();
-    if (nh === 'en' || nh === 'ko') setLang(nh);
+    var nh = normalizeLang((location.hash || '').replace('#',''));
+    if (nh) setLang(nh);
   });
 })();
 </script>
